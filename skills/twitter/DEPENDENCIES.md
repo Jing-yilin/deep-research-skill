@@ -20,7 +20,12 @@ python3 skills/twitter/scripts/search_tweets.py "keyword"
 
 ## Auth Setup
 
-### twitterapi.io (primary)
+### Tweet reads
+
+Set `BLIPBIRD_API_KEY` for the optional paid search, tweet lookup and
+timeline commands listed in SKILL.md. These scripts use Python's urllib.
+
+### twitterapi.io (legacy, discontinued)
 Set `TWITTERAPI_API_KEY` in `~/.zshrc` (this is the name the scripts read):
 ```bash
 export TWITTERAPI_API_KEY="your_key_here"
