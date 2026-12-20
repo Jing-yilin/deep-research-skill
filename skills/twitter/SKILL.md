@@ -1,6 +1,6 @@
 ---
 name: twitter
-description: Search and retrieve content from Twitter/X. Get user info, tweets, replies, followers, communities, spaces, and trends via twitterapi.io.
+description: Search and retrieve content from Twitter/X. Get user info, tweets, replies, followers, communities, spaces, and trends with the Twitter skill scripts.
 triggers:
   - "twitter"
   - "X"
@@ -11,24 +11,19 @@ triggers:
 
 # Twitter/X Skill
 
-Get user profiles, tweets, replies, followers/following, communities, spaces, and trends from Twitter/X via twitterapi.io.
+Run commands from the `skills/twitter` directory.
 
 ## Prerequisites
 
-Set API key in `~/.zshrc`:
-```bash
-export TWITTERAPI_API_KEY="your_api_key"
-```
+TwitterAPI.io has shut down. For `search_tweets.py`, `get_tweet.py` and
+`get_user_tweets.py`, set `BLIPBIRD_API_KEY` in the process environment to
+opt into paid reads. Search and timelines request one page. The local
+`--limit` only limits printed results. Use the returned cursor with the
+same provider for the next page. The timeline's `--include-replies` selects
+the replies feed. Supply at most 100 IDs per `get_tweet.py` call.
 
-**Quick Check**:
-```bash
-cd /Users/yilin/Developer/DailyTasks/.agents/skills/twitter
-uv run scripts/get_user_info.py elonmusk
-```
-
-## Commands
-
-All commands run from: `/Users/yilin/Developer/DailyTasks/.agents/skills/twitter`
+Other commands below still use the legacy `TWITTERAPI_API_KEY` and remain
+unavailable through that provider. Unset the new key to revert selection.
 
 ### User Endpoints
 ```bash
@@ -98,11 +93,10 @@ python3 scripts/search_tweets.py "AI filter:media"
 python3 scripts/search_tweets.py "AI min_faves:1000"
 ```
 
-## API: twitterapi.io
-- Base URL: https://api.twitterapi.io/twitter
-- Auth: X-API-Key header
-- Pricing: ~$0.15-0.18/1k requests
-- Docs: https://docs.twitterapi.io/
+## Tweet read endpoints
+
+The three migrated commands use `https://api.blipbird.com/twitter` with the
+`X-API-Key` header when configured. The key is never forwarded on redirects.
 
 ---
 
@@ -243,7 +237,7 @@ python3 scripts/twitter_composio.py create-tweet \
 
 **Research & engage workflow:**
 ```bash
-# 1. Search for relevant tweets (read-only, use twitterapi.io)
+# 1. Search for relevant tweets (read-only, requires the configured tweet provider)
 python3 scripts/search_tweets.py "AI agents" --type Latest --limit 10
 
 # 2. Like interesting tweets (write operation, use Composio)
